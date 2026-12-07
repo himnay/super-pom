@@ -2,7 +2,8 @@
 
 <img src="image/maven-logo.png" alt="logo" width="80"/>
 
-## <span style="color:hsl(193,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(193,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🔹 [Purpose and scope](#purpose-and-scope)
 2. 🔨 [Why a shared parent POM at all](#why-a-shared-parent-pom-at-all)
@@ -23,7 +24,7 @@
 17. 🔹 [Known gaps / staleness notes](#known-gaps--staleness-notes)
 
 <a id="purpose-and-scope"></a>
-## <span style="color:hsl(330,80%,58%)">1. 🔹 Purpose and scope</span>
+## <span style="color:hsl(330,80%,58%)">1. 🔹 <a name="h-01-purpose-and-scope"><img src="images/icons/heading/README/01-purpose-and-scope.svg" height="36" align="middle" alt="Purpose and scope"></a></span>
 
 `super-pom` is the top-level Maven `<parent>` for every service in the `com.org.llm`
 platform (gateway, chat, RAG pipelines, MCP clients/servers, and the
@@ -50,7 +51,7 @@ It does **not** own application dependency versions directly (those live in
 any application source code.
 
 <a id="why-a-shared-parent-pom-at-all"></a>
-## <span style="color:hsl(108,80%,58%)">2. 🔨 Why a shared parent POM at all</span>
+## <span style="color:hsl(108,80%,58%)">2. 🔨 <a name="h-02-why-a-shared-parent-pom-at-all"><img src="images/icons/heading/README/02-why-a-shared-parent-pom-at-all.svg" height="36" align="middle" alt="Why a shared parent POM at all"></a></span>
 
 In a multi-repo organization with many Spring Boot services, three problems
 recur constantly if each service manages its own build:
@@ -85,7 +86,7 @@ across most non-trivial Spring Boot shops, sitting one level *below* Spring's
 own `spring-boot-starter-parent` and one level *above* individual services.
 
 <a id="the-two-layer-dependency-management-model"></a>
-## <span style="color:hsl(245,80%,58%)">3. 🤖 The two-layer dependency management model</span>
+## <span style="color:hsl(245,80%,58%)">3. 🤖 <a name="h-03-the-two-layer-dependency-management-model"><img src="images/icons/heading/README/03-the-two-layer-dependency-management-model.svg" height="36" align="middle" alt="The two-layer dependency management model"></a></span>
 
 This is the single most important architectural fact about this repository,
 and it is easy to miss on a first read of the POM: **`super-pom` has two
@@ -198,7 +199,7 @@ with **no version tag at all**, and the correct, organization-approved
 version resolves automatically.
 
 <a id="architecture-diagram"></a>
-## <span style="color:hsl(75,80%,58%)">4. 🏗️ Architecture diagram</span>
+## <span style="color:hsl(75,80%,58%)">4. 🏗️ <a name="h-04-architecture-diagram"><img src="images/icons/heading/README/04-architecture-diagram.svg" height="36" align="middle" alt="Architecture diagram"></a></span>
 
 `design.svg` (embedded below) is the existing hand-drawn architecture
 diagram for this repository. It is **partially stale** relative to the
@@ -217,7 +218,7 @@ below describe the **current, actual** state of this `pom.xml` and should be
 treated as the source of truth until `design.svg` is redrawn.
 
 <a id="inheritance-chain"></a>
-## <span style="color:hsl(213,80%,58%)">5. 🔹 Inheritance chain</span>
+## <span style="color:hsl(213,80%,58%)">5. 🔹 <a name="h-05-inheritance-chain"><img src="images/icons/heading/README/05-inheritance-chain.svg" height="36" align="middle" alt="Inheritance chain"></a></span>
 
 ```mermaid
 graph TD
@@ -275,7 +276,7 @@ flowchart LR
 ```
 
 <a id="coordinates-and-versioning"></a>
-## <span style="color:hsl(128,80%,58%)">6. 🏷️ Coordinates and versioning</span>
+## <span style="color:hsl(128,80%,58%)">6. 🏷️ <a name="h-06-coordinates-and-versioning"><img src="images/icons/heading/README/06-coordinates-and-versioning.svg" height="36" align="middle" alt="Coordinates and versioning"></a></span>
 
 | Field        | Value           |
 |--------------|-----------------|
@@ -291,7 +292,7 @@ local/remote repository. Every downstream service references this exact
 `groupId:artifactId:version` triple in its own `<parent>` block.
 
 <a id="properties"></a>
-## <span style="color:hsl(265,80%,58%)">7. ⚙️ Properties</span>
+## <span style="color:hsl(265,80%,58%)">7. ⚙️ <a name="h-07-properties"><img src="images/icons/heading/README/07-properties.svg" height="36" align="middle" alt="Properties"></a></span>
 
 | Property                                 | Value                  | Purpose                                                                                                           |
 |------------------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------|
@@ -313,7 +314,7 @@ everywhere the property is referenced, and makes `mvn versions:*` tooling
 able to detect and bump them mechanically.
 
 <a id="repositories-and-plugin-repositories"></a>
-## <span style="color:hsl(43,80%,58%)">8. 🔹 Repositories and plugin repositories</span>
+## <span style="color:hsl(43,80%,58%)">8. 🔹 <a name="h-08-repositories-and-plugin-repositories"><img src="images/icons/heading/README/08-repositories-and-plugin-repositories.svg" height="36" align="middle" alt="Repositories and plugin repositories"></a></span>
 
 ```xml
 <repositories>
@@ -348,7 +349,7 @@ one service but not another is a classic source of "works on my machine but
 not in CI" build failures.
 
 <a id="active-plugins-wired-for-every-child-no-opt-in-required"></a>
-## <span style="color:hsl(180,80%,58%)">9. 🔹 Active plugins (wired for every child, no opt-in required)</span>
+## <span style="color:hsl(180,80%,58%)">9. 🔹 <a name="h-09-active-plugins-wired-for-every-child-no-opt-in-required"><img src="images/icons/heading/README/09-active-plugins-wired-for-every-child-no-opt-in-required.svg" height="36" align="middle" alt="Active plugins (wired for every child, no opt-in required)"></a></span>
 
 These plugins live in `<build><plugins>` (as opposed to
 `<pluginManagement>`), which means Maven activates them for **every single
@@ -588,7 +589,7 @@ bumping its JDK — it is already handled for both unit and integration test
 execution.
 
 <a id="pluginmanagement-opt-in-plugins"></a>
-## <span style="color:hsl(285,80%,58%)">10. 🔹 pluginManagement (opt-in plugins)</span>
+## <span style="color:hsl(285,80%,58%)">10. 🔹 <a name="h-10-pluginmanagement-opt-in-plugins"><img src="images/icons/heading/README/10-pluginmanagement-opt-in-plugins.svg" height="36" align="middle" alt="pluginManagement (opt-in plugins)"></a></span>
 
 Everything in `<build><pluginManagement>` provides a **version pin and
 default configuration**, but does **not** activate the plugin for any
@@ -628,7 +629,7 @@ Example — opting into JaCoCo from a child module:
 ```
 
 <a id="profiles"></a>
-## <span style="color:hsl(63,80%,50%)">11. ⚙️ Profiles</span>
+## <span style="color:hsl(63,80%,50%)">11. ⚙️ <a name="h-11-profiles"><img src="images/icons/heading/README/11-profiles.svg" height="36" align="middle" alt="Profiles"></a></span>
 
 Both profiles below are defined once, here, and are automatically
 **inherited** by every child module (Maven profiles declared in a parent
@@ -791,7 +792,7 @@ CI job that only runs when core logic packages change, rather than on
 every commit.
 
 <a id="enforcer-rules-in-detail"></a>
-## <span style="color:hsl(115,80%,58%)">12. 🔹 Enforcer rules in detail</span>
+## <span style="color:hsl(115,80%,58%)">12. 🔹 <a name="h-12-enforcer-rules-in-detail"><img src="images/icons/heading/README/12-enforcer-rules-in-detail.svg" height="36" align="middle" alt="Enforcer rules in detail"></a></span>
 
 (See also the [`maven-enforcer-plugin` section](#maven-enforcer-plugin)
 above for the full XML and phase details.) Summarized for quick reference:
@@ -807,7 +808,7 @@ misconfigured environment is caught before compilation, tests, or packaging
 ever begin.
 
 <a id="how-a-leaf-repo-consumes-this-pom"></a>
-## <span style="color:hsl(253,80%,58%)">13. 🔨 How a leaf repo consumes this POM</span>
+## <span style="color:hsl(253,80%,58%)">13. 🔨 <a name="h-13-how-a-leaf-repo-consumes-this-pom"><img src="images/icons/heading/README/13-how-a-leaf-repo-consumes-this-pom.svg" height="36" align="middle" alt="How a leaf repo consumes this POM"></a></span>
 
 A leaf service opts into everything described in this document with
 nothing more than a `<parent>` declaration. For example, `llm-text2sql`'s
@@ -843,7 +844,7 @@ example: a brand-new service repository can be created with a ~15-line
 build provenance, and quality-gate tooling.
 
 <a id="build-and-install-order"></a>
-## <span style="color:hsl(30,80%,58%)">14. 🔨 Build and install order</span>
+## <span style="color:hsl(30,80%,58%)">14. 🔨 <a name="h-14-build-and-install-order"><img src="images/icons/heading/README/14-build-and-install-order.svg" height="36" align="middle" alt="Build and install order"></a></span>
 
 Because `super-pom` imports `learning-bom` and both are local,
 independently-versioned repositories (not yet necessarily published to a
@@ -869,7 +870,7 @@ resolves `com.org.llm:super-pom:1.2.2` and `com.org.learning:learning-bom:3.1.1`
 from the remote repository.
 
 <a id="suppressing-an-owasp-false-positive"></a>
-## <span style="color:hsl(168,80%,58%)">15. 🔹 Suppressing an OWASP false positive</span>
+## <span style="color:hsl(168,80%,58%)">15. 🔹 <a name="h-15-suppressing-an-owasp-false-positive"><img src="images/icons/heading/README/15-suppressing-an-owasp-false-positive.svg" height="36" align="middle" alt="Suppressing an OWASP false positive"></a></span>
 
 1. Run `mvn verify -Psecurity-scan` and inspect the generated HTML report
    at `target/dependency-check-report.html` to confirm the flagged CVE is
@@ -895,7 +896,7 @@ from the remote repository.
    honor the suppression.
 
 <a id="versioning-and-upgrade-policy"></a>
-## <span style="color:hsl(305,80%,58%)">16. 🏷️ Versioning and upgrade policy</span>
+## <span style="color:hsl(305,80%,58%)">16. 🏷️ <a name="h-16-versioning-and-upgrade-policy"><img src="images/icons/heading/README/16-versioning-and-upgrade-policy.svg" height="36" align="middle" alt="Versioning and upgrade policy"></a></span>
 
 <ul>
 
@@ -917,7 +918,7 @@ from the remote repository.
 </ul>
 
 <a id="known-gaps--staleness-notes"></a>
-## <span style="color:hsl(83,80%,58%)">17. 🔹 Known gaps / staleness notes</span>
+## <span style="color:hsl(83,80%,58%)">17. 🔹 <a name="h-17-known-gaps-staleness-notes"><img src="images/icons/heading/README/17-known-gaps-staleness-notes.svg" height="36" align="middle" alt="Known gaps / staleness notes"></a></span>
 
 `design.svg` was accurate to an earlier iteration of this POM but has
 drifted from the current `pom.xml` in the following ways. It is left in
