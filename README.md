@@ -494,8 +494,8 @@ annotation processor wiring is overridden here.
             <configuration>
                 <rules>
                     <requireJavaVersion>
-                        <version>[21,)</version>
-                        <message>Java 21 or higher is required.</message>
+                        <version>[27,)</version>
+                        <message>Java 27 or higher is required (maven.compiler.release is 27).</message>
                     </requireJavaVersion>
                     <requireMavenVersion>
                         <version>[3.9,)</version>
@@ -519,12 +519,10 @@ Three rules are active:
 
 <ul>
 
-- **`requireJavaVersion [21,)`** — build JDK must be Java 21 or newer (an
-  open-ended range; any future JDK satisfies it too). Note this is a
-  *floor*, and is deliberately looser than the `java.version=25` property
-  used for compilation — the enforcer rule guards the minimum JDK the
-  *build tool itself* can run under, while `maven.compiler.release`
-  controls what bytecode/API level is actually targeted.
+- **`requireJavaVersion [27,)`** — the build JDK must be Java 27 or newer.
+  It matches `java.version=27`: an older JDK cannot compile with
+  `maven.compiler.release=27` anyway, so the build stops early with a clear
+  message.
 - **`requireMavenVersion [3.9,)`** — every developer and CI runner uses
   Maven 3.9 or newer, so build semantics (dependency resolution behavior,
   reproducible builds support, etc.) are consistent across machines.
@@ -537,8 +535,8 @@ Three rules are active:
 </ul>
 
 Centralizing enforcer rules here means the whole organization's minimum
-toolchain requirements are defined in one place and can be raised (e.g. from
-Java 21 to Java 27 as a hard floor, as 1.2.0 did) by editing one file, instantly affecting
+toolchain requirements are defined in one place and can be raised (as 1.2.0
+did, to Java 27) by editing one file, instantly affecting
 every service the next time it builds.
 
 ### <span style="color:hsl(148,80%,58%)">`maven-surefire-plugin` and `maven-failsafe-plugin` — the `--add-opens` flag</span>
@@ -799,7 +797,7 @@ above for the full XML and phase details.) Summarized for quick reference:
 
 | Rule                                | Threshold | Fails the build when...                                                                                     |
 |-------------------------------------|-----------|-------------------------------------------------------------------------------------------------------------|
-| `requireJavaVersion`                | `[21,)`   | The build JDK is older than Java 21.                                                                        |
+| `requireJavaVersion`                | `[27,)`   | The build JDK is older than Java 27.                                                                        |
 | `requireMavenVersion`               | `[3.9,)`  | Maven is older than 3.9.                                                                                    |
 | `banDuplicatePomDependencyVersions` | n/a       | A `groupId:artifactId` appears more than once with conflicting versions in the same `<dependencies>` block. |
 
