@@ -1,0 +1,24 @@
+flowchart TD
+    SBSP["org.springframework.boot:spring-boot-starter-parent:4.1.2<br/>(upstream, Maven &lt;parent&gt;)"]
+    BOM["com.org.learning:learning-bom:3.1.1<br/>(learning-bom repo, imported dependencyManagement)"]
+    SP["com.org.llm:super-pom:1.2.2<br/>(this repo, packaging=pom)"]
+
+    SBSP -->|"Maven &lt;parent&gt; inheritance<br/>(plugin defaults + spring-boot-dependencies)"| SP
+    BOM -->|"&lt;dependencyManagement&gt; import<br/>(managed versions only, no plugins)"| SP
+
+    SP -->|"&lt;parent&gt;"| LG[llm-gateway]
+    SP -->|"&lt;parent&gt;"| LC[llm-chat]
+    SP -->|"&lt;parent&gt;"| LR[llm-rag]
+    SP -->|"&lt;parent&gt;"| LM[llm-mcp / llm-mcp-gateway]
+    SP -->|"&lt;parent&gt;"| LT[llm-text2sql]
+    SP -->|"&lt;parent&gt;"| LO[... every other com.org.llm service]
+
+    style SBSP fill:#6c757d,color:#fff
+    style BOM fill:#fff3cd,color:#856404,stroke:#ffc107
+    style SP fill:#d1ecf1,color:#0c5460,stroke:#17a2b8
+    style LG fill:#d4edda,color:#155724,stroke:#28a745
+    style LC fill:#d4edda,color:#155724,stroke:#28a745
+    style LR fill:#d4edda,color:#155724,stroke:#28a745
+    style LM fill:#d4edda,color:#155724,stroke:#28a745
+    style LT fill:#d4edda,color:#155724,stroke:#28a745
+    style LO fill:#d4edda,color:#155724,stroke:#28a745

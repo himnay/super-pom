@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph "Layer 1: spring-boot-starter-parent (Maven parent)"
+        A1[spring-boot-dependencies BOM]
+        A2[Default plugin versions & config]
+        A3[UTF-8 / encoding defaults]
+    end
+    subgraph "Layer 2: learning-bom (imported BOM)"
+        B1[spring-cloud-dependencies]
+        B2[spring-ai-bom]
+        B3[testcontainers-bom]
+        B4[Oracle JDBC, Resilience4j,<br/>Micrometer extras, Logstash,<br/>ShedLock, and more]
+    end
+    subgraph "super-pom itself contributes"
+        C1[Java 27 / Maven 3.9 enforcement]
+        C2[Active plugins: build-info,<br/>git-commit-id, compiler,<br/>enforcer, surefire, failsafe]
+        C3[Opt-in pluginManagement:<br/>jacoco, spotless, build-helper,<br/>avro, openapi-generator]
+        C4[Opt-in profiles:<br/>security-scan, mutation-test]
+    end
+
+    A1 & A2 & A3 --> D[super-pom]
+    B1 & B2 & B3 & B4 --> D
+    C1 & C2 & C3 & C4 --> D
+    D --> E[Every com.org.llm leaf service]

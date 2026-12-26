@@ -220,60 +220,11 @@ treated as the source of truth until `design.svg` is redrawn.
 <a id="inheritance-chain"></a>
 ## <span style="color:hsl(213,80%,58%)">5. 🔹 <a name="h-05-inheritance-chain"><img src="images/icons/heading/README/05-inheritance-chain.svg" height="36" align="middle" alt="Inheritance chain"></a></span>
 
-```mermaid
-graph TD
-    SBSP["org.springframework.boot:spring-boot-starter-parent:4.1.2<br/>(upstream, Maven &lt;parent&gt;)"]
-    BOM["com.org.learning:learning-bom:3.1.1<br/>(learning-bom repo, imported dependencyManagement)"]
-    SP["com.org.llm:super-pom:1.2.2<br/>(this repo, packaging=pom)"]
-
-    SBSP -->|"Maven &lt;parent&gt; inheritance<br/>(plugin defaults + spring-boot-dependencies)"| SP
-    BOM -->|"&lt;dependencyManagement&gt; import<br/>(managed versions only, no plugins)"| SP
-
-    SP -->|"&lt;parent&gt;"| LG[llm-gateway]
-    SP -->|"&lt;parent&gt;"| LC[llm-chat]
-    SP -->|"&lt;parent&gt;"| LR[llm-rag]
-    SP -->|"&lt;parent&gt;"| LM[llm-mcp / llm-mcp-gateway]
-    SP -->|"&lt;parent&gt;"| LT[llm-text2sql]
-    SP -->|"&lt;parent&gt;"| LO[... every other com.org.llm service]
-
-    style SBSP fill:#6c757d,color:#fff
-    style BOM fill:#fff3cd,color:#856404,stroke:#ffc107
-    style SP fill:#d1ecf1,color:#0c5460,stroke:#17a2b8
-    style LG fill:#d4edda,color:#155724,stroke:#28a745
-    style LC fill:#d4edda,color:#155724,stroke:#28a745
-    style LR fill:#d4edda,color:#155724,stroke:#28a745
-    style LM fill:#d4edda,color:#155724,stroke:#28a745
-    style LT fill:#d4edda,color:#155724,stroke:#28a745
-    style LO fill:#d4edda,color:#155724,stroke:#28a745
-```
+<img src="images/diagrams/readme-01-inheritance-chain.jpg" width="1000" alt="Inheritance chain">
 
 ### <span style="color:hsl(350,80%,58%)">What flows through which mechanism</span>
 
-```mermaid
-flowchart LR
-    subgraph "Layer 1: spring-boot-starter-parent (Maven parent)"
-        A1[spring-boot-dependencies BOM]
-        A2[Default plugin versions & config]
-        A3[UTF-8 / encoding defaults]
-    end
-    subgraph "Layer 2: learning-bom (imported BOM)"
-        B1[spring-cloud-dependencies]
-        B2[spring-ai-bom]
-        B3[testcontainers-bom]
-        B4[Oracle JDBC, Resilience4j,<br/>Micrometer extras, Logstash,<br/>ShedLock, and more]
-    end
-    subgraph "super-pom itself contributes"
-        C1[Java 27 / Maven 3.9 enforcement]
-        C2[Active plugins: build-info,<br/>git-commit-id, compiler,<br/>enforcer, surefire, failsafe]
-        C3[Opt-in pluginManagement:<br/>jacoco, spotless, build-helper,<br/>avro, openapi-generator]
-        C4[Opt-in profiles:<br/>security-scan, mutation-test]
-    end
-
-    A1 & A2 & A3 --> D[super-pom]
-    B1 & B2 & B3 & B4 --> D
-    C1 & C2 & C3 & C4 --> D
-    D --> E[Every com.org.llm leaf service]
-```
+<img src="images/diagrams/readme-02-what-flows-through-which-mechanism.jpg" width="1000" alt="What flows through which mechanism">
 
 <a id="coordinates-and-versioning"></a>
 ## <span style="color:hsl(128,80%,58%)">6. 🏷️ <a name="h-06-coordinates-and-versioning"><img src="images/icons/heading/README/06-coordinates-and-versioning.svg" height="36" align="middle" alt="Coordinates and versioning"></a></span>
